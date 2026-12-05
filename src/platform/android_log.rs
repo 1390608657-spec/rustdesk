@@ -27,7 +27,11 @@ static PUBLIC_LOGS_ENABLED: AtomicBool = AtomicBool::new(true);
 
 // 符号名由 Kotlin 类的全限定名决定，跟 fork 的包名 com.rustdesk.app 绑定。
 #[no_mangle]
+<<<<<<< HEAD
 pub extern "system" fn Java_com_rustdesk_app_DocumentLogs_setEnabled(
+=======
+pub extern "system" fn Java_ffi_FFI_setDocumentLogsEnabled(
+>>>>>>> 1.5.4
     _env: jni::JNIEnv,
     _instance: jni::objects::JObject,
     enabled: jni::sys::jboolean,

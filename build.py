@@ -329,34 +329,14 @@ def get_features(args):
         features.append('flutter')
     if args.unix_file_copy_paste:
         features.append('unix-file-copy-paste')
-<<<<<<< HEAD
     if args.ui_invisible:
         if not windows:
             raise Exception('--ui-invisible is Windows only')
         features.append('ui-invisible')
-    if args.drm:
-        # Say so rather than quietly handing back a stock build: the backend is Linux-only, so on
-        # any other host the flag cannot be honoured and the resulting binary would look like a
-        # DRM build without being one.
-        if windows or osx:
-            raise Exception('--drm is Linux only')
-        # And only on the deb branch. The other three Linux paths (pacman/yum/zypper) package
-        # straight from `target/release` without bundling libdrmtap, without the rename, without
-        # Conflicts/Provides and without assert_staged_binary_is_drm() -- so they would emit a
-        # package NAMED `rustdesk` carrying the consent-bypass backend and the root-side uinput
-        # injection. The separate package name is the informed consent this feature rests on, so
-        # refuse rather than ship a stock-named build of it.
-        branch = linux_packaging_branch()
-        if branch != 'deb':
-            raise Exception(
-                f'--drm is only supported on the deb packaging path; this host would package via '
-                f'{branch}, which cannot bundle libdrmtap or name the package distinctly')
-=======
     # The backend is off at runtime until the user turns on allow-drm-capture, so every Linux
     # Flutter package carries it.
     if (args.flutter and not (windows or osx) and not args.no_drm
             and linux_packaging_branch() in ('deb', 'pacman')):
->>>>>>> 1.5.4
         features.append('drm')
         # The display wake is its own compile gate on top of `drm`: it reaches a machine whose
         # screen went dark, which is the unattended case DRM capture is for. It is also switchable

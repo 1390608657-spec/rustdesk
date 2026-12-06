@@ -955,7 +955,8 @@ jobs:
             pushd /workspace
             export CARGO_INCREMENTAL=0
             export DEB_ARCH=${{ matrix.job.deb_arch }}
-            python3 ./build.py --flutter --skip-cargo
+            # 自建发行版不编译 DRM 捕获后端（上游 1.5.4 起默认开启），产物形态与 1.5.3 一致
+            python3 ./build.py --flutter --skip-cargo --no-drm
             for name in rustdesk*??.deb; do
               mv "$name" "${name%%.deb}-${{ matrix.job.arch }}.deb"
             done

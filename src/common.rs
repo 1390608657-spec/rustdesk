@@ -120,7 +120,16 @@ impl Drop for SimpleCallOnReturn {
     }
 }
 
+/// `sodium_init()` chooses libsodium's implementations, so it runs before anything else uses the
+/// library: a later call swaps Poly1305 under a computation another thread is in the middle of.
+pub fn init_sodium() {
+    if hbb_common::sodiumoxide::init().is_err() {
+        log::error!("Failed to initialize libsodium");
+    }
+}
+
 pub fn global_init() -> bool {
+    init_sodium();
     // 编译时内置自定义服务器配置
     // PROD_RENDEZVOUS_SERVER 优先级低于用户配置，用户可在设置中覆盖
     if let Some(server) = option_env!("RENDEZVOUS_SERVER") {

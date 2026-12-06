@@ -5,7 +5,7 @@
 - 只想编译或下载安装包 → 看 [README.md](README.md)
 - 想改代码、合并上游、排查 CI → 看本文
 
-> 仓库：`inkss/rustdesk`（fork）｜上游：`rustdesk/rustdesk`｜当前基线：**v1.5.3**｜长期分支：`custom-build`
+> 仓库：`inkss/rustdesk`（fork）｜上游：`rustdesk/rustdesk`｜当前基线：**v1.5.4**｜长期分支：`custom-build`
 
 ## 目录
 
@@ -25,7 +25,7 @@
 
 **基本信息**
 
-- 上游：[rustdesk/rustdesk](https://github.com/rustdesk/rustdesk)，当前基线 **v1.5.3**
+- 上游：[rustdesk/rustdesk](https://github.com/rustdesk/rustdesk)，当前基线 **v1.5.4**
 - 长期分支：`custom-build`
 - 版本号：取上游最新 tag（去掉 `v` 前缀）
 - 构建：GitHub Actions，本机不参与
@@ -254,6 +254,7 @@ git 不报冲突、但会导致编译失败或运行时崩溃。合并后逐项�
 | **子模块指针** | 编译缺符号 | 采用上游 gitlink 后，本地执行 `git submodule sync --recursive && git submodule update --init --recursive` |
 | **Flutter 版本** | bridge 生成失败或引擎不匹配 | 同步 `FLUTTER_VERSION` / `ANDROID_FLUTTER_VERSION`（当前 `3.24.5`） |
 | **gitignore 误伤** | 新增的二进制或脚本没有被 git 跟踪 | `.gitignore` 的 `rustdesk` 规则已改为 `/rustdesk`（只忽略根目录产物）；合并后确认新文件没被误忽略 |
+| **DRM 后端默认开启** | 上游 1.5.4 起 deb/pacman 的 Flutter 包自动带 `drm`/`drm-wake`，找不到 libdrmtap.so 时构建失败 | CI 的 Linux 构建显式传 `--no-drm`，保持 1.5.3 的产物形态；确要启用时按上游在 workflow 预构建 libdrmtap 并配 `DRMTAP_PREBUILT_DIR` |
 
 当前工具链常量集中在 `.github/workflows/flutter-build.yml` 顶部（`FLUTTER_VERSION`、`VCPKG_COMMIT_ID`、`VCPKG_CMAKE_VERSION`）。
 
@@ -354,3 +355,4 @@ gh release view <version> -R inkss/rustdesk-releases --json assets --jq '.assets
 | 2026-11-19 | 升级 v1.5.3（113 冲突文件）：src/common.rs 重新施加 6 处定制（新增跳过 secure_tcp_required，否则自建 hbbs 连不上）；Android Kotlin 整文件对齐上游、仅保留包名；删除上游已移除文件与本地孤儿测试<br>Android 启动服务弹 No such method：整文件保留 MainActivity.kt 丢了上游 DocumentPicker 三处接入，document_require_log_folder 落到 else 分支；对齐上游后恢复 |
 | 2026-11-20 | Android 启动闪退：DocumentLogs.setEnabled 的 JNI 符号仍带 carriez，包名改为 com.rustdesk.app 后 JVM 找不到；改正符号并给 check_android_package.py 增加 Rust 侧 JNI 扫描<br>新增免密直连：被控端未设固定密码时直接放行（一次性密码不再作凭证），设密码后仍校验或等待同意；改动 connection.rs 与 client.rs |
 | 2026-11-21 | CM 窗口改为启动即最小化、不抢焦点：Windows 新增 `main_show_cm_window_inactive`（`SW_SHOWMINNOACTIVE`），Linux runner 对 CM 设置 `focus_on_map(FALSE)`，Dart 新连接不再 `windowOnTop`；去掉 CM 启动的 alwaysOnTop（macOS 保持原样）<br>新增 Windows x64 无感版构建：`build.py --ui-invisible`（Cargo feature + Dart define），无托盘、CM 永不显示、主窗口仍可手动打开；CI 增加 `-ui-invisible` 的 MSI/EXE，同 app name/版本可互相覆盖 |
+| 2026-12-06 | 升级 v1.5.4（PR #10，5 冲突文件）：`src/common.rs` 的 `RENDEZVOUS_SERVER` 注入与上游新增的 `init_sodium()` 并存；Android JNI 符号改用上游的 `Java_ffi_FFI_setDocumentLogsEnabled`（`ffi` 包名不变）；保留本地 README / AGENTS 精简与 `--ui-invisible`；上游 build.py 改为默认开 DRM，CI 的 Linux 构建加 `--no-drm` 以保持 1.5.3 产物形态 |

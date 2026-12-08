@@ -130,6 +130,7 @@ pub fn init_sodium() {
 
 pub fn global_init() -> bool {
     init_sodium();
+<<<<<<< HEAD
     // 编译时内置自定义服务器配置
     // PROD_RENDEZVOUS_SERVER 优先级低于用户配置，用户可在设置中覆盖
     if let Some(server) = option_env!("RENDEZVOUS_SERVER") {
@@ -137,6 +138,8 @@ pub fn global_init() -> bool {
             *config::PROD_RENDEZVOUS_SERVER.write().unwrap() = server.to_owned();
         }
     }
+=======
+>>>>>>> 1.5.5
     #[cfg(all(target_os = "linux", feature = "drm"))]
     crate::platform::linux::dispatch_wayland_display_probe();
     #[cfg(target_os = "linux")]
@@ -2870,7 +2873,7 @@ pub async fn test_ipv6() -> Option<tokio::task::JoinHandle<()>> {
                         && (ip.segments()[0] & 0xe000) == 0x2000
                     {
                         // only use the first one, on mac, the first one is the stable
-                        // one, the last one is the temporary one. The middle ones are deperecated.
+                        // one, the last one is the temporary one. The middle ones are deprecated.
                         *PUBLIC_IPV6_ADDR.lock().unwrap() =
                             Some((SocketAddr::from((ip, 0)), Instant::now()));
                         log::debug!("Found public IPv6 address locally: {}", ip);

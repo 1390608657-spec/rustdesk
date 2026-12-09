@@ -5,7 +5,7 @@
 - 只想编译或下载安装包 → 看 [README.md](README.md)
 - 想改代码、合并上游、排查 CI → 看本文
 
-> 仓库：`inkss/rustdesk`（fork）｜上游：`rustdesk/rustdesk`｜当前基线：**v1.5.4**｜长期分支：`custom-build`
+> 仓库：`inkss/rustdesk`（fork）｜上游：`rustdesk/rustdesk`｜当前基线：**v1.5.5**｜长期分支：`custom-build`
 
 ## 目录
 
@@ -25,7 +25,7 @@
 
 **基本信息**
 
-- 上游：[rustdesk/rustdesk](https://github.com/rustdesk/rustdesk)，当前基线 **v1.5.4**
+- 上游：[rustdesk/rustdesk](https://github.com/rustdesk/rustdesk)，当前基线 **v1.5.5**
 - 长期分支：`custom-build`
 - 版本号：取上游最新 tag（去掉 `v` 前缀）
 - 构建：GitHub Actions，本机不参与
@@ -356,3 +356,4 @@ gh release view <version> -R inkss/rustdesk-releases --json assets --jq '.assets
 | 2026-11-20 | Android 启动闪退：DocumentLogs.setEnabled 的 JNI 符号仍带 carriez，包名改为 com.rustdesk.app 后 JVM 找不到；改正符号并给 check_android_package.py 增加 Rust 侧 JNI 扫描<br>新增免密直连：被控端未设固定密码时直接放行（一次性密码不再作凭证），设密码后仍校验或等待同意；改动 connection.rs 与 client.rs |
 | 2026-11-21 | CM 窗口改为启动即最小化、不抢焦点：Windows 新增 `main_show_cm_window_inactive`（`SW_SHOWMINNOACTIVE`），Linux runner 对 CM 设置 `focus_on_map(FALSE)`，Dart 新连接不再 `windowOnTop`；去掉 CM 启动的 alwaysOnTop（macOS 保持原样）<br>新增 Windows x64 无感版构建：`build.py --ui-invisible`（Cargo feature + Dart define），无托盘、CM 永不显示、主窗口仍可手动打开；CI 增加 `-ui-invisible` 的 MSI/EXE，同 app name/版本可互相覆盖 |
 | 2026-12-06 | 升级 v1.5.4（PR #10，5 冲突文件）：`src/common.rs` 的 `RENDEZVOUS_SERVER` 注入与上游新增的 `init_sodium()` 并存；Android JNI 符号改用上游的 `Java_ffi_FFI_setDocumentLogsEnabled`（`ffi` 包名不变）；保留本地 README / AGENTS 精简与 `--ui-invisible`；上游 build.py 改为默认开 DRM，CI 的 Linux 构建加 `--no-drm` 以保持 1.5.3 产物形态 |
+| 2026-12-09 | 升级 v1.5.5（PR #11，24 冲突文件）：上游重构 `wait_for_peer_close`/`peer_close_timeout`、uinput session、便携版与 IPC，`src/platform/linux.rs`、`uinput.rs`、`connection.rs`、toolbar 菜单与语言译文整体采用上游；`connection.rs` 重放免密直连与空密码提示两处定制；`src/common.rs` 注入与上游 `init_sodium()` 并存；AGENTS 保留本地精简并吸收上游 E2E 测试段；子模块指针未变（4aa4ed26），Linux 构建继续 `--no-drm`（上游 riscv64 新增的 linux-libc-dev 依赖不影响本地四平台） |

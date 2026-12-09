@@ -975,11 +975,7 @@ pub mod service {
                     mouce::ScrollDirection::Right
                 };
 
-<<<<<<< HEAD
-                for _ in 0..length.unsigned_abs() {
-=======
                 for _ in (0..length.unsigned_abs()).take_while(|_| session.is_current()) {
->>>>>>> 1.5.5
                     allow_err!(mouse.scroll_wheel(&scroll))
                 }
             }

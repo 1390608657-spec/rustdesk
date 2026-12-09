@@ -231,16 +231,11 @@ void main() {
     (kOptionHideToolbarViewCamera, 'View camera'),
     (kOptionHideToolbarTerminal, 'Terminal (beta)'),
     (kOptionHideToolbarTcpTunneling, 'TCP tunneling'),
-<<<<<<< HEAD
-  ]) {
-    testWidgets('hiding $label leaves file transfer available', (tester) async {
-=======
     (kOptionHideViewCameraMenu, 'View camera'),
     (kOptionHideTerminalMenu, 'Terminal (beta)'),
     (kOptionHideTcpTunnelingMenu, 'TCP tunneling'),
   ]) {
     testWidgets('$option hides $label', (tester) async {
->>>>>>> 1.5.5
       final binding = _ToolbarBinding();
       platformFFI.setBindingForTesting(binding);
       Future<void> showControls() => tester.pumpWidget(MaterialApp(

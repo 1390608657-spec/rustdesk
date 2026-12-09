@@ -599,36 +599,24 @@ List<TTextMenu> toolbarControls(BuildContext context, String id, FFI ffi) {
           child: Text(translate('Transfer file')),
           onPressed: () => connectWithToken(isFileTransfer: true)),
     );
-<<<<<<< HEAD
-    if (bind.mainGetBuildinOption(key: kOptionHideToolbarViewCamera) != 'Y') {
-=======
     if (bind.mainGetBuildinOption(key: kOptionHideToolbarViewCamera) != 'Y' &&
         !isViewCameraMenuHidden()) {
->>>>>>> 1.5.5
       v.add(
         TTextMenu(
             child: Text(translate('View camera')),
             onPressed: () => connectWithToken(isViewCamera: true)),
       );
     }
-<<<<<<< HEAD
-    if (bind.mainGetBuildinOption(key: kOptionHideToolbarTerminal) != 'Y') {
-=======
     if (bind.mainGetBuildinOption(key: kOptionHideToolbarTerminal) != 'Y' &&
         !isTerminalMenuHidden()) {
->>>>>>> 1.5.5
       v.add(
         TTextMenu(
             child: Text('${translate('Terminal')} (beta)'),
             onPressed: () => connectWithToken(isTerminal: true)),
       );
     }
-<<<<<<< HEAD
-    if (bind.mainGetBuildinOption(key: kOptionHideToolbarTcpTunneling) != 'Y') {
-=======
     if (bind.mainGetBuildinOption(key: kOptionHideToolbarTcpTunneling) != 'Y' &&
         !isTcpTunnelingMenuHidden()) {
->>>>>>> 1.5.5
       v.add(
         TTextMenu(
             child: Text(translate('TCP tunneling')),

@@ -129,13 +129,10 @@ pub const OPTION_HIDE_REMOTE_PRINTER_SETTINGS: &str = "hide-remote-printer-setti
 pub const OPTION_HIDE_WEBSOCKET_SETTINGS: &str = "hide-websocket-settings";
 pub const OPTION_HIDE_STOP_SERVICE: &str = "hide-stop-service";
 pub const OPTION_HIDE_ACCOUNT_PASSWORD_LOGIN: &str = "hide-account-password-login";
-<<<<<<< HEAD
-=======
 // Menu entries for outgoing connections on the controlling side.
 pub const OPTION_HIDE_VIEW_CAMERA_MENU: &str = "hide-view-camera-menu";
 pub const OPTION_HIDE_TERMINAL_MENU: &str = "hide-terminal-menu";
 pub const OPTION_HIDE_TCP_TUNNELING_MENU: &str = "hide-tcp-tunneling-menu";
->>>>>>> 1.5.5
 pub const OPTION_HIDE_TOOLBAR_OS_PASSWORD: &str = "hide-toolbar-os-password";
 pub const OPTION_HIDE_TOOLBAR_SEND_CLIPBOARD_KEYSTROKES: &str =
     "hide-toolbar-send-clipboard-keystrokes";
@@ -384,12 +381,9 @@ pub const KEYS_BUILDIN_SETTINGS: &[&str] = &[
     OPTION_HIDE_WEBSOCKET_SETTINGS,
     OPTION_HIDE_STOP_SERVICE,
     OPTION_HIDE_ACCOUNT_PASSWORD_LOGIN,
-<<<<<<< HEAD
-=======
     OPTION_HIDE_VIEW_CAMERA_MENU,
     OPTION_HIDE_TERMINAL_MENU,
     OPTION_HIDE_TCP_TUNNELING_MENU,
->>>>>>> 1.5.5
     OPTION_HIDE_TOOLBAR_OS_PASSWORD,
     OPTION_HIDE_TOOLBAR_SEND_CLIPBOARD_KEYSTROKES,
     OPTION_HIDE_TOOLBAR_VIEW_CAMERA,

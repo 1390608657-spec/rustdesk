@@ -1159,13 +1159,10 @@ fn start_server(desktop: Option<&Desktop>, server: &mut Option<Child>) {
     if is_system_preparing_for_sleep() {
         return;
     }
-<<<<<<< HEAD
-=======
     spawn_server(desktop, server);
 }
 
 fn spawn_server(desktop: Option<&Desktop>, server: &mut Option<Child>) {
->>>>>>> 1.5.5
     match try_start_server_(desktop) {
         Ok(ps) => *server = ps,
         Err(err) => {
@@ -1390,25 +1387,17 @@ pub fn start_os_service() {
             stop_server(&mut user_server);
             force_stop_server();
         }
-<<<<<<< HEAD
-        desktop.refresh();
-=======
         desktop.refresh(&uinput_fallback);
->>>>>>> 1.5.5
         update_active_user_lookup_cache(&desktop);
 
         // Duplicate logic here with should_start_server.
         let root_desktop = desktop.uses_service_environment().then_some(&desktop);
-<<<<<<< HEAD
-        let root_session_changed = desktop.uid == "0" && sid != desktop.sid;
-=======
         // Acknowledge this version only after its replacement server starts.
         let mut input_at_refresh = uinput_changes.clone();
         let recover_input =
             desktop.take_uinput_restart(&mut input_at_refresh, forced_display_server.as_deref());
         let session_changed = (desktop.uid == "0" && sid != desktop.sid) || recover_input;
         let mut server_started = false;
->>>>>>> 1.5.5
         if root_desktop.is_some() || desktop.is_login_wayland() {
             // try kill subprocess "--server"
             stop_server(&mut user_server);
@@ -1416,11 +1405,7 @@ pub fn start_os_service() {
             // A switch between root logins needs a new server bound to the selected session.
             if should_start_server(
                 true,
-<<<<<<< HEAD
-                root_session_changed,
-=======
                 session_changed,
->>>>>>> 1.5.5
                 &mut uid,
                 &desktop,
                 &mut cm0,
@@ -1442,12 +1427,6 @@ pub fn start_os_service() {
                 // has no lower uid to drop to, so it stays root. The whole branch is gated on the drm
                 // feature and on allow-drm-capture. Only a root desktop supplies a session ID for terminals.
                 #[cfg(not(feature = "drm"))]
-<<<<<<< HEAD
-                start_server(root_desktop, &mut server);
-                #[cfg(feature = "drm")]
-                if drm_capture_enabled() && root_desktop.is_none() && !desktop.uid.is_empty() {
-                    start_server(Some(&desktop), &mut server);
-=======
                 if can_start_root() {
                     spawn_server(root_desktop, &mut server);
                 }
@@ -1457,7 +1436,6 @@ pub fn start_os_service() {
                     if attempted {
                         spawn_server(Some(&desktop), &mut server);
                     }
->>>>>>> 1.5.5
                     // If dropping to the greeter uid did not produce a RUNNING server, fall back to a
                     // root --server so the login screen stays remotable instead of looping on a
                     // failing greeter spawn. This pays the GPU-in-root tradeoff only on that failure
@@ -1473,13 +1451,8 @@ pub fn start_os_service() {
                         );
                         spawn_server(None, &mut server);
                     }
-<<<<<<< HEAD
-                } else {
-                    start_server(root_desktop, &mut server);
-=======
                 } else if can_start_root() {
                     spawn_server(root_desktop, &mut server);
->>>>>>> 1.5.5
                 }
                 server_started = server.is_some();
             }
@@ -1488,11 +1461,7 @@ pub fn start_os_service() {
             stop_server(&mut server);
 
             let is_display_changed =
-<<<<<<< HEAD
-                root_session_changed || desktop.display != display || desktop.xauth != xauth;
-=======
                 session_changed || desktop.display != display || desktop.xauth != xauth;
->>>>>>> 1.5.5
             display = desktop.display.clone();
             xauth = desktop.xauth.clone();
 
@@ -3048,8 +3017,6 @@ mod desktop {
     #[cfg(test)]
     mod tests {
         use super::*;
-<<<<<<< HEAD
-=======
         use crate::server::uinput::session::Seat;
         use hbb_common::tokio::sync::watch;
 
@@ -3104,7 +3071,6 @@ mod desktop {
             assert!(desktop.allows_root_server_start(&changes, false));
             assert!(!desktop.allows_root_server_start(&changes, true));
         }
->>>>>>> 1.5.5
 
         #[test]
         fn uid_zero_alias_binds_terminal_to_its_desktop() {

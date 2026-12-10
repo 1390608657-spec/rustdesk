@@ -908,6 +908,99 @@ def build_flutter_windows(version, features, skip_portable_pack, ui_invisible=Fa
 
 
 def main():
+
+
+    # ==================== 品牌替换补丁（自动生成，勿手改）====================
+    def _sdhl_apply_brand():
+        """编译前把源码里的界面文案与品牌信息替换为自有品牌。幂等。"""
+        import pathlib as _p
+
+        APP_CN = "山东桓立网络"
+        APP_EN = "SDHL Remote"
+        ORG = "com.shandonghuanli"
+        COMPANY = "山东桓立网络"
+        COPYRIGHT = "Copyright © 2026 山东桓立网络. All rights reserved."
+
+        changes = 0
+
+        def rw(path, fn):
+            nonlocal changes
+            f = _p.Path(path)
+            if not f.exists():
+                return
+            try:
+                old = f.read_text(encoding="utf-8")
+            except UnicodeDecodeError:
+                return
+            new = fn(old)
+            if new != old:
+                f.write_text(new, encoding="utf-8")
+                changes += 1
+                print(f"[品牌补丁] 已改写 {path}")
+
+        # 1) 语言文件：显示文案里的 RustDesk -> 品牌名（保留 key 不动，只动翻译值）
+        #    中文文件用中文名，其它语言统一用英文名，避免出现中文/英文混杂。
+        for f in sorted(_p.Path("src/lang").glob("*.rs")):
+            is_cn = f.name in ("cn.rs", "tw.rs")
+            brand = APP_CN if is_cn else APP_EN
+
+            def repl_lang(text, brand=brand):
+                out = []
+                for line in text.splitlines(keepends=True):
+                    # 形如 ("key", "value"),  只替换 value 中的 RustDesk
+                    if line.lstrip().startswith('("') and "RustDesk" in line:
+                        idx = line.find('", "')
+                        if idx != -1:
+                            k = idx + 4
+                            end = line.rfind('"')
+                            if end > k:
+                                line = line[:k] + line[k:end].replace("RustDesk", brand) + line[end:]
+                    out.append(line)
+                return "".join(out)
+
+            rw(f, repl_lang)
+
+        # 2) 应用名与组织名（子模块）
+        def repl_config(text):
+            import re as _re
+            text = _re.sub(
+                r'(pub static ref APP_NAME:\s*RwLock<String>\s*=\s*RwLock::new\(")[^"]*(")',
+                lambda m: m.group(1) + APP_EN + m.group(2), text)
+            text = _re.sub(
+                r'(pub static ref ORG:\s*RwLock<String>\s*=\s*RwLock::new\(")[^"]*(")',
+                lambda m: m.group(1) + ORG + m.group(2), text)
+            return text
+        rw("libs/hbb_common/src/config.rs", repl_config)
+
+        # 3) Windows 版本信息
+        def repl_rc(text):
+            import re as _re
+            text = _re.sub(r'(VALUE "CompanyName",\s*")[^"]*(")', lambda m: m.group(1) + COMPANY + m.group(2), text)
+            text = _re.sub(r'(VALUE "FileDescription",\s*")[^"]*(")', lambda m: m.group(1) + APP_EN + " Desktop" + m.group(2), text)
+            text = _re.sub(r'(VALUE "InternalName",\s*")[^"]*(")', lambda m: m.group(1) + APP_EN.lower().replace(" ", "") + m.group(2), text)
+            text = _re.sub(r'(VALUE "LegalCopyright",\s*")[^"]*(")', lambda m: m.group(1) + COPYRIGHT + m.group(2), text)
+            text = _re.sub(r'(VALUE "ProductName",\s*")[^"]*(")', lambda m: m.group(1) + APP_CN + m.group(2), text)
+            return text
+        rw("flutter/windows/runner/Runner.rc", repl_rc)
+
+        # 4) pubspec 描述
+        def repl_pubspec(text):
+            return text.replace("description: Your Remote Desktop Software",
+                                "description: " + APP_CN + " Remote Desktop")
+        rw("flutter/pubspec.yaml", repl_pubspec)
+
+        # 5) Android 应用名
+        def repl_android(text):
+            import re as _re
+            return _re.sub(r'(<string name="app_name">)[^<]*(</string>)',
+                           lambda m: m.group(1) + APP_CN + m.group(2), text)
+        rw("flutter/android/app/src/main/res/values/strings.xml", repl_android)
+
+        print(f"[品牌补丁] 完成，共改写 {changes} 个文件" + ("（已是品牌版，无需改动）" if changes == 0 else ""))
+
+
+    _sdhl_apply_brand()
+    # ================== 品牌替换补丁结束 ===================
     global skip_cargo
     parser = make_parser()
     args = parser.parse_args()

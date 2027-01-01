@@ -195,6 +195,18 @@ jobs:
         with:
           version: ${{ env.LLVM_VERSION }}
 
+      - name: Ensure unzip on Windows runner
+        if: runner.os == 'Windows'
+        shell: pwsh
+        run: |
+          $gitBin = 'C:\Program Files\Git\usr\bin'
+          if (Test-Path "$gitBin\unzip.exe") {
+            Add-Content -Path $env:GITHUB_PATH -Value $gitBin
+          } elseif (-not (Get-Command unzip -ErrorAction SilentlyContinue)) {
+            choco install unzip -y --no-progress
+            Add-Content -Path $env:GITHUB_PATH -Value 'C:\ProgramData\chocolatey\bin'
+          }
+
       - name: Install flutter
         id: flutter
         # arm64 builds with FLUTTER_WINDOWS_ARM_VERSION (>=3.44); x64 stays on FLUTTER_VERSION.

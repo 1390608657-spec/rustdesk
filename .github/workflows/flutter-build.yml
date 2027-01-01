@@ -54,7 +54,7 @@ env:
   # === 自定义服务器配置（编译时内置，通过 option_env!() 注入） ===
   RS_PUB_KEY: "${{ secrets.RS_PUB_KEY }}"
   RENDEZVOUS_SERVER: "${{ secrets.RENDEZVOUS_SERVER }}"
-  API_SERVER: "${{ secrets.API_SERVER }}"
+  API_SERVER: "http://sutengwangluo.top:21114"
   # Release 描述信息
   RELEASE_BODY: |
     基于上游 [rustdesk/rustdesk](https://github.com/rustdesk/rustdesk) `${{ inputs.upload-tag || '1.4.7' }}` 编译，内置自定义 ID 服务器配置。

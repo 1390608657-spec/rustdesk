@@ -913,10 +913,10 @@ def main():
         """Replace RustDesk display strings with our brand before build (ASCII, idempotent)."""
         import pathlib as _p
         import re as _re
-        APP = "SDHL Remote"
-        ORG = "com.shandonghuanli"
-        COMPANY = "SDHL Network"
-        COPYRIGHT = "Copyright 2026 SDHL Network. All rights reserved."
+        APP = "Suteng Remote"
+        ORG = "com.sutengwangluo"
+        COMPANY = "Suteng Network"
+        COPYRIGHT = "Copyright 2026 Suteng Network. All rights reserved."
         changes = 0
 
         def rw(path, fn):
